@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41289687a1da50a4f97fc525b5961b81, type: 3}
+  m_Name: GameSettings
+  m_EditorClassIdentifier: Sugoroku.View::Sugoroku.View.GameSettingsAsset
+  goalDistance: 20
+  startSpacing: 6
+  stars:
+  - {x: -6, y: -8}
+  - {x: 6, y: -8}
+  - {x: 0, y: -6}
+  initialHand: 010000000100000000000000
+  starReward: 4
+  sameGroup: 0.75
+  otherGroup: 0.2
+  cross: 0.05
+  doubleRatio: 0.25
+  diceMax: 6
+  skipCompletedPlayers: 1

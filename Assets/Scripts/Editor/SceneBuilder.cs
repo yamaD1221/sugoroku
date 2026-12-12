@@ -110,7 +110,7 @@ namespace Sugoroku.EditorTools
             flow.setupScreen = BuildSetup(root, flow, ctrl);
             flow.settingsScreen = BuildTextScreen(root, flow, "SettingsScreen", Texts.MenuSettings, Texts.SettingsBody);
             flow.rulesScreen = BuildTextScreen(root, flow, "RulesScreen", Texts.MenuRules, Texts.RulesBody);
-            var hud = BuildGameScreen(root, ctrl, out var gameScreen);
+            var hud = BuildGameScreen(root, ctrl, camCtrl, out var gameScreen);
             flow.gameScreen = gameScreen;
             flow.resultScreen = BuildResult(root, ctrl, hud);
             ctrl.hud = hud;
@@ -195,7 +195,7 @@ namespace Sugoroku.EditorTools
             return screen.gameObject;
         }
 
-        private static GameHud BuildGameScreen(Transform parent, GameController ctrl, out GameObject screenGo)
+        private static GameHud BuildGameScreen(Transform parent, GameController ctrl, CameraController camCtrl, out GameObject screenGo)
         {
             // 盤面をクリックできるように、画面全体には背景を置かない
             var screen = Rect("GameScreen", parent);
@@ -210,6 +210,7 @@ namespace Sugoroku.EditorTools
             bar.rectTransform.pivot = new Vector2(0.5f, 1);
             bar.rectTransform.sizeDelta = new Vector2(0, 90);
             bar.rectTransform.anchoredPosition = Vector2.zero;
+            camCtrl.topCover = bar.rectTransform; // カメラが、このバーの下に注目点を隠さないようにする
 
             hud.statusColor = Panel("PlayerColor", bar.rectTransform, Color.white);
             Place(hud.statusColor.rectTransform, new Vector2(0, 0.5f), new Vector2(50, 50), new Vector2(0, 0.5f), new Vector2(24, 0));
@@ -243,6 +244,7 @@ namespace Sugoroku.EditorTools
             handBg.rectTransform.pivot = new Vector2(0.5f, 0);
             handBg.rectTransform.sizeDelta = new Vector2(0, 230);
             handBg.rectTransform.anchoredPosition = Vector2.zero;
+            camCtrl.bottomCover = handBg.rectTransform; // 同じく、手札のバーの下に隠さないようにする
 
             var hand = Row("Hand", handBg.rectTransform, new Vector2(0, 0.5f), new Vector2(1400, 210), 12, new Vector2(0, 0.5f), new Vector2(20, 0));
             hand.GetComponent<HorizontalLayoutGroup>().childAlignment = TextAnchor.MiddleLeft;

@@ -12242,6 +12242,8 @@ MonoBehaviour:
   zoomStep: 1.15
   dragThreshold: 8
   moveSpeed: 6
+  topCover: {fileID: 2026482811}
+  bottomCover: {fileID: 628769979}
 --- !u!81 &2033371022
 AudioListener:
   m_ObjectHideFlags: 0
